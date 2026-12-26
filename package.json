@@ -1,0 +1,86 @@
+{
+  "name": "qr-code-studio",
+  "version": "1.0.0",
+  "description": "QR Code Studio - Professional Offline QR Code Creation and Management Desktop Application",
+  "main": "src/main/main.js",
+  "author": "QR Code Studio",
+  "license": "MIT",
+  "scripts": {
+    "build:icons": "node scripts/generate-icons.js",
+    "build:renderer": "node scripts/build-renderer.js",
+    "start": "npm run build:renderer && electron .",
+    "dev": "npm run build:renderer && electron .",
+    "test:core": "node scripts/verify-core.js",
+    "build:win": "npm run build:icons && npm run build:renderer && electron-builder --win",
+    "build:nsis": "npm run build:icons && npm run build:renderer && electron-builder --win nsis",
+    "build:portable": "npm run build:icons && npm run build:renderer && electron-builder --win portable"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "jsqr": "^1.4.0",
+    "papaparse": "^5.4.1",
+    "pdfkit": "^0.15.2",
+    "qrcode": "^1.5.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.2"
+  },
+  "build": {
+    "appId": "com.qrcodestudio.desktop",
+    "productName": "QR Code Studio",
+    "copyright": "Copyright © 2026 QR Code Studio",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/main/**/*",
+      "src/preload/**/*",
+      "src/renderer/index.html",
+      "src/renderer/styles/**/*",
+      "src/renderer/dist/**/*",
+      "assets/icon.ico",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "assets/icon.ico",
+      "artifactName": "${productName}-${version}-${os}-${arch}-${target}.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "QR Code Studio",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "uninstallDisplayName": "QR Code Studio",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "QR-Code-Studio-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "QR-Code-Studio-Portable-${version}.exe"
+    }
+  }
+}
